@@ -86,7 +86,7 @@ html, body, [class*="css"] {
 
 /* Input card */
 .input-card {
-    background: rgba(255,255,255,0.8);
+    background: #a78bda;
     border: 1px solid #e5dcf3;
     border-radius: 24px;
     padding: 2rem 2.5rem;
@@ -96,7 +96,7 @@ html, body, [class*="css"] {
 
 /* Input */
 .stTextInput > div > div > input {
-    background: #faf8ff !important;
+    background: rgba(167,139,218,0.15)!important;
     border: 1px solid #ded3ef !important;
     border-radius: 14px !important;
     color: #514365 !important;
