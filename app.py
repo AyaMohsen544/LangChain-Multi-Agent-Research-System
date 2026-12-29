@@ -366,6 +366,7 @@ details summary {
 """, unsafe_allow_html=True)
 
 
+
 # ── Helper: render a step card ────────────────────────────────────────────────
 def step_card(num: str, title: str, state: str, desc: str = ""):
     status_map = {
@@ -414,14 +415,21 @@ st.markdown("""
 col_input, col_spacer, col_pipeline = st.columns([5, 0.5, 4])
 
 with col_input:
+
     st.markdown('<div class="input-card">', unsafe_allow_html=True)
+
     topic = st.text_input(
         "Research Topic",
         placeholder="e.g. Roadmap for AGI development in next 5 years",
         key="topic_input",
         label_visibility="visible",
     )
-    run_btn = st.button("⚡ Run Research Pipeline", use_container_width=True)
+
+    run_btn = st.button(
+        "⚡ Run Research Pipeline",
+        use_container_width=True
+    )
+
     st.markdown('</div>', unsafe_allow_html=True)
 
     # Example chips
@@ -457,33 +465,67 @@ with col_input:
     st.markdown("</div>", unsafe_allow_html=True)
 
 with col_pipeline:
-    st.markdown('<div class="section-heading">Pipeline</div>', unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="section-heading">Pipeline</div>',
+        unsafe_allow_html=True
+    )
 
     r = st.session_state.results
     done = st.session_state.done
 
     def s(step):
+
         if not r:
             return "waiting"
+
         steps = ["search", "reader", "writer", "critic"]
+
         if step in r:
             return "done"
+
         if st.session_state.running:
             for k in steps:
                 if k not in r:
                     return "running" if k == step else "waiting"
+
         return "waiting"
 
-    step_card("01", "Search Agent", s("search"), "Gathers recent web information")
-    step_card("02", "Reader Agent", s("reader"), "Scrapes & extracts deep content")
-    step_card("03", "Writer Chain", s("writer"), "Drafts the full research report")
-    step_card("04", "Critic Chain", s("critic"), "Reviews & scores the report")
+    step_card(
+        "01",
+        "Search Agent",
+        s("search"),
+        "Gathers recent web information"
+    )
+
+    step_card(
+        "02",
+        "Reader Agent",
+        s("reader"),
+        "Scrapes & extracts deep content"
+    )
+
+    step_card(
+        "03",
+        "Writer Chain",
+        s("writer"),
+        "Drafts the full research report"
+    )
+
+    step_card(
+        "04",
+        "Critic Chain",
+        s("critic"),
+        "Reviews & scores the report"
+    )
 
 
 # ── Run pipeline ──────────────────────────────────────────────────────────────
 if run_btn:
+
     if not topic.strip():
         st.warning("Please enter a research topic first.")
+
     else:
         st.session_state.results = {}
         st.session_state.running = True
@@ -492,19 +534,30 @@ if run_btn:
 
 
 if st.session_state.running and not st.session_state.done:
+
     results = {}
     topic_val = st.session_state.topic_input
 
+    # ── Step 1: Search ──
     with st.spinner("🔍 Search Agent is working…"):
+
         search_agent = build_search_agent()
+
         sr = search_agent.invoke({
-            "messages": [("user", f"Find recent, reliable and detailed information about: {topic_val}")]
+            "messages": [
+                ("user",
+                 f"Find recent, reliable and detailed information about: {topic_val}")
+            ]
         })
+
         results["search"] = sr["messages"][-1].content
         st.session_state.results = dict(results)
 
+    # ── Step 2: Reader ──
     with st.spinner("📄 Reader Agent is scraping top resources…"):
+
         reader_agent = build_reader_agent()
+
         rr = reader_agent.invoke({
             "messages": [(
                 "user",
@@ -513,28 +566,37 @@ if st.session_state.running and not st.session_state.done:
                 f"Search Results:\n{results['search'][:800]}"
             )]
         })
+
         results["reader"] = rr["messages"][-1].content
         st.session_state.results = dict(results)
 
+    # ── Step 3: Writer ──
     with st.spinner("✍️ Writer is drafting the report…"):
+
         research_combined = (
             f"SEARCH RESULTS:\n{results['search']}\n\n"
             f"DETAILED SCRAPED CONTENT:\n{results['reader']}"
         )
+
         results["writer"] = writer_chain.invoke({
             "topic": topic_val,
             "research": research_combined
         })
+
         st.session_state.results = dict(results)
 
+    # ── Step 4: Critic ──
     with st.spinner("🧐 Critic is reviewing the report…"):
+
         results["critic"] = critic_chain.invoke({
             "report": results["writer"]
         })
+
         st.session_state.results = dict(results)
 
     st.session_state.running = False
     st.session_state.done = True
+
     st.rerun()
 
 
@@ -542,16 +604,28 @@ if st.session_state.running and not st.session_state.done:
 r = st.session_state.results
 
 if r:
-    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-heading">Results</div>', unsafe_allow_html=True)
 
+    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="section-heading">Results</div>',
+        unsafe_allow_html=True
+    )
+
+    # Raw outputs
     if "search" in r:
         with st.expander("🔍 Search Results (raw)", expanded=False):
+
             st.markdown(
                 f'''
                 <div class="result-panel">
-                    <div class="result-panel-title">Search Agent Output</div>
-                    <div class="result-content">{r["search"]}</div>
+                    <div class="result-panel-title">
+                        Search Agent Output
+                    </div>
+
+                    <div class="result-content">
+                        {r["search"]}
+                    </div>
                 </div>
                 ''',
                 unsafe_allow_html=True
@@ -559,24 +633,37 @@ if r:
 
     if "reader" in r:
         with st.expander("📄 Scraped Content (raw)", expanded=False):
+
             st.markdown(
-                f'''
+                 f'''
                 <div class="result-panel">
-                    <div class="result-panel-title">Reader Agent Output</div>
-                    <div class="result-content">{r["reader"]}</div>
+                    <div class="result-panel-title">
+                        Reader Agent Output
+                    </div>
+
+                    <div class="result-content">
+                        {r["reader"]}
+                    </div>
                 </div>
                 ''',
                 unsafe_allow_html=True
             )
 
+    # Final report
     if "writer" in r:
+
         st.markdown("""
         <div class="report-panel">
-            <div class="panel-label orange">📝 Final Research Report</div>
+            <div class="panel-label orange">
+                📝 Final Research Report
+            </div>
         """, unsafe_allow_html=True)
+
         st.markdown(r["writer"])
+
         st.markdown("</div>", unsafe_allow_html=True)
 
+        # Download button
         st.download_button(
             label="⬇ Download Report (.md)",
             data=r["writer"],
@@ -584,12 +671,18 @@ if r:
             mime="text/markdown",
         )
 
+    # Critic feedback
     if "critic" in r:
+
         st.markdown("""
         <div class="feedback-panel">
-            <div class="panel-label green">🧐 Critic Feedback</div>
+            <div class="panel-label green">
+                🧐 Critic Feedback
+            </div>
         """, unsafe_allow_html=True)
+
         st.markdown(r["critic"])
+
         st.markdown("</div>", unsafe_allow_html=True)
 
 
