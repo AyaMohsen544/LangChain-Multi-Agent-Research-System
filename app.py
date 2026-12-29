@@ -546,7 +546,7 @@ if st.session_state.running and not st.session_state.done:
         sr = search_agent.invoke({
             "messages": [
                 ("user",
-                 f"Find recent, reliable and detailed information about: {topic_val}")
+                f"Find recent, reliable and detailed information about: {topic_val}")
             ]
         })
 
@@ -635,7 +635,7 @@ if r:
         with st.expander("📄 Scraped Content (raw)", expanded=False):
 
             st.markdown(
-                 f'''
+                f'''
                 <div class="result-panel">
                     <div class="result-panel-title">
                         Reader Agent Output
