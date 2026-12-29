@@ -18,161 +18,178 @@ st.markdown("""
 /* ── Reset & base ── */
 html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
-    color: #edf3ff;
+    color: #514765;
 }
 
 .stApp {
-    background: #07111f;
-    background-image:
-        radial-gradient(circle at top left, rgba(0,191,255,0.14), transparent 32%),
-        radial-gradient(circle at bottom right, rgba(124,58,237,0.12), transparent 30%),
-        linear-gradient(180deg, #07111f 0%, #0a1729 100%);
+    background:
+        radial-gradient(circle at 10% 5%, #eee7ff 0%, transparent 30%),
+        radial-gradient(circle at 90% 90%, #e9e0fa 0%, transparent 30%),
+        linear-gradient(135deg, #faf8ff, #f3effb);
 }
 
-/* ── Hide default streamlit chrome ── */
-#MainMenu, footer, header { visibility: hidden; }
-.block-container { padding: 2rem 3rem 4rem; max-width: 1200px; }
+#MainMenu, footer, header {
+    visibility: hidden;
+}
 
-/* ── Hero header ── */
+.block-container {
+    padding: 2rem 3rem 4rem;
+    max-width: 1200px;
+}
+
+/* Hero */
 .hero {
     text-align: center;
     padding: 3.5rem 0 2.5rem;
-    position: relative;
 }
+
 .hero-eyebrow {
     font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.25em;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #38bdf8;
+    color: #9678c9;
     margin-bottom: 1rem;
-    opacity: 0.9;
 }
+
 .hero h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Playfair Display', serif;
     font-size: clamp(2.8rem, 6vw, 5rem);
-    font-weight: 800;
-    line-height: 1.0;
-    letter-spacing: -0.03em;
-    color: #f8fbff;
+    font-weight: 700;
+    color: #514365;
+    line-height: 1.1;
     margin: 0 0 1rem;
 }
+
 .hero h1 span {
-    background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+    background: linear-gradient(135deg, #a78bda, #8063b5);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
 .hero-sub {
     font-size: 1.05rem;
-    font-weight: 300;
-    color: #b5c3d9;
-    max-width: 520px;
+    color: #887e99;
+    max-width: 540px;
     margin: 0 auto;
-    line-height: 1.65;
+    line-height: 1.8;
 }
 
-/* ── Divider ── */
+/* Divider */
 .divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.35), transparent);
+    background: linear-gradient(
+        90deg, transparent, #d8c9ef, transparent
+    );
     margin: 2rem 0;
 }
 
-/* ── Input card ── */
+/* Input card */
 .input-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(56,189,248,0.18);
-    border-radius: 22px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid #e5dcf3;
+    border-radius: 24px;
     padding: 2rem 2.5rem;
     margin-bottom: 2rem;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.28);
+    box-shadow: 0 8px 30px rgba(104, 79, 145, 0.07);
 }
 
-/* ── Streamlit input overrides ── */
+/* Input */
 .stTextInput > div > div > input {
-    background: rgba(255,255,255,0.06) !important;
-    border: 1px solid rgba(56,189,248,0.25) !important;
-    border-radius: 12px !important;
-    color: #f8fbff !important;
-    font-family: 'DM Sans', sans-serif !important;
+    background: #faf8ff !important;
+    border: 1px solid #ded3ef !important;
+    border-radius: 14px !important;
+    color: #514365 !important;
     font-size: 1rem !important;
-    padding: 0.8rem 1rem !important;
-    transition: all 0.2s ease !important;
-}
-.stTextInput > div > div > input:focus {
-    border-color: #38bdf8 !important;
-    box-shadow: 0 0 0 4px rgba(56,189,248,0.14) !important;
-}
-.stTextInput > label {
-    font-family: 'DM Mono', monospace !important;
-    font-size: 0.72rem !important;
-    letter-spacing: 0.15em !important;
-    text-transform: uppercase !important;
-    color: #38bdf8 !important;
-    font-weight: 500 !important;
+    padding: 0.85rem 1rem !important;
 }
 
-/* ── Button ── */
+.stTextInput > div > div > input:focus {
+    border-color: #a78bda !important;
+    box-shadow: 0 0 0 3px rgba(167,139,218,0.15) !important;
+}
+
+.stTextInput > label {
+    color: #8063a9 !important;
+    font-family: 'DM Mono', monospace !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+/* Button */
 .stButton > button {
-    background: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%) !important;
+    background: linear-gradient(135deg, #b49bdf, #9275c4) !important;
     color: white !important;
-    font-family: 'Syne', sans-serif !important;
+    font-family: 'DM Sans', sans-serif !important;
     font-weight: 700 !important;
     font-size: 0.95rem !important;
-    letter-spacing: 0.04em !important;
     border: none !important;
-    border-radius: 12px !important;
-    padding: 0.8rem 2.2rem !important;
-    cursor: pointer !important;
-    transition: all 0.18s ease !important;
-    box-shadow: 0 8px 30px rgba(56,189,248,0.22) !important;
-    width: 100%;
-}
-.stButton > button:hover {
-    transform: translateY(-2px) scale(1.01) !important;
-    box-shadow: 0 12px 35px rgba(56,189,248,0.32) !important;
-}
-.stButton > button:active {
-    transform: translateY(0) !important;
+    border-radius: 14px !important;
+    padding: 0.85rem 1.5rem !important;
+    box-shadow: 0 6px 18px rgba(146,117,196,0.22) !important;
+    transition: all 0.2s ease !important;
 }
 
-/* ── Pipeline step cards ── */
+.stButton > button:hover {
+    background: linear-gradient(135deg, #a78bda, #8063b5) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(146,117,196,0.28) !important;
+}
+
+/* Pipeline heading */
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #5b4b70;
+    margin: 2rem 0 1.2rem;
+}
+
+/* Pipeline cards */
 .step-card {
-    background: rgba(255,255,255,0.035);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.82);
+    border: 1px solid #e9e1f3;
     border-radius: 18px;
     padding: 1.5rem 1.8rem;
-    margin-bottom: 1.2rem;
-    position: relative;
-    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 18px rgba(104,79,145,0.05);
     transition: all 0.25s ease;
-    backdrop-filter: blur(10px);
 }
+
 .step-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(56,189,248,0.18);
+    border-color: #cbb9e8;
 }
+
 .step-card.active {
-    border-color: rgba(56,189,248,0.45);
-    background: rgba(56,189,248,0.06);
+    border-color: #a78bda;
+    background: #f5f0ff;
 }
+
 .step-card.done {
-    border-color: rgba(34,197,94,0.28);
-    background: rgba(34,197,94,0.05);
+    border-color: #b9d8c5;
+    background: #f2faf4;
 }
+
 .step-card::before {
     content: '';
     position: absolute;
-    left: 0; top: 0; bottom: 0;
+    left: 0;
+    top: 0;
+    bottom: 0;
     width: 4px;
     border-radius: 18px 0 0 18px;
-    background: rgba(255,255,255,0.06);
-    transition: background 0.3s;
+    background: #e7dff2;
 }
-.step-card.active::before { background: #38bdf8; }
-.step-card.done::before   { background: #22c55e; }
+
+.step-card.active::before {
+    background: #a78bda;
+}
+
+.step-card.done::before {
+    background: #8fbea0;
+}
 
 .step-header {
     display: flex;
@@ -180,128 +197,152 @@ html, body, [class*="css"] {
     gap: 0.8rem;
     margin-bottom: 0.3rem;
 }
+
 .step-num {
     font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    color: #38bdf8;
-    opacity: 0.85;
+    font-size: 0.7rem;
+    color: #987cbd;
 }
+
 .step-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 1rem;
     font-weight: 700;
-    color: #f8fbff;
+    color: #554765;
 }
+
 .step-status {
     margin-left: auto;
     font-family: 'DM Mono', monospace;
     font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
 }
-.status-waiting  { color: #64748b; }
-.status-running  { color: #38bdf8; }
-.status-done     { color: #22c55e; }
 
-/* ── Result panels ── */
+.status-waiting {
+    color: #aaa0b9;
+}
+
+.status-running {
+    color: #9474c5;
+}
+
+.status-done {
+    color: #70a786;
+}
+
+/* Step descriptions */
+.step-card div[style] {
+    color: #92879f !important;
+}
+
+/* Result panels */
 .result-panel {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: #ffffff;
+    border: 1px solid #e8e0f2;
     border-radius: 18px;
     padding: 1.8rem 2rem;
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
-    backdrop-filter: blur(12px);
+    margin: 1rem 0 1.5rem;
+    box-shadow: 0 5px 18px rgba(104,79,145,0.05);
 }
+
 .result-panel-title {
     font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #38bdf8;
+    color: #9678c9;
     margin-bottom: 1rem;
     padding-bottom: 0.7rem;
-    border-bottom: 1px solid rgba(56,189,248,0.15);
+    border-bottom: 1px solid #eee7f6;
 }
+
 .result-content {
     font-size: 0.92rem;
-    line-height: 1.8;
-    color: #d8e2f0;
+    line-height: 1.85;
+    color: #665b75;
     white-space: pre-wrap;
-    font-family: 'DM Sans', sans-serif;
 }
 
-/* ── Report & feedback panels ── */
+/* Report panel */
 .report-panel {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(56,189,248,0.2);
-    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #dcd0ef;
+    border-radius: 22px;
     padding: 2rem 2.5rem;
     margin-top: 1rem;
-    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 25px rgba(104,79,145,0.07);
 }
-.feedback-panel {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(34,197,94,0.2);
-    border-radius: 20px;
-    padding: 2rem 2.5rem;
-    margin-top: 1rem;
-    backdrop-filter: blur(14px);
-}
+
 .panel-label {
     font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     margin-bottom: 1.2rem;
-    padding-bottom: 0.7rem;
+    padding-bottom: 0.8rem;
 }
+
 .panel-label.orange {
-    color: #38bdf8;
-    border-bottom: 1px solid rgba(56,189,248,0.15);
+    color: #9474c5;
+    border-bottom: 1px solid #eee7f6;
 }
+
+/* Critic panel */
+.feedback-panel {
+    background: #f5faf6;
+    border: 1px solid #d8e9dc;
+    border-radius: 22px;
+    padding: 2rem 2.5rem;
+    margin-top: 1rem;
+    box-shadow: 0 8px 25px rgba(104,79,145,0.04);
+}
+
 .panel-label.green {
-    color: #22c55e;
-    border-bottom: 1px solid rgba(34,197,94,0.15);
+    color: #79a78a;
+    border-bottom: 1px solid #e0eee3;
 }
 
-/* ── Progress text ── */
-.stSpinner > div { color: #38bdf8 !important; }
+/* Spinner */
+.stSpinner > div {
+    border-top-color: #a78bda !important;
+}
 
-/* ── Expander ── */
+/* Expanders */
 details {
-    background: rgba(255,255,255,0.02);
+    background: rgba(255,255,255,0.7);
     border-radius: 14px;
-    padding: 0.3rem 0.8rem;
-    border: 1px solid rgba(255,255,255,0.06);
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #e8e0f2;
 }
+
 details summary {
     font-family: 'DM Mono', monospace !important;
     font-size: 0.75rem !important;
-    color: #b5c3d9 !important;
-    letter-spacing: 0.1em !important;
-    cursor: pointer;
+    color: #806c99 !important;
+    letter-spacing: 0.06em !important;
 }
 
-/* ── Section heading ── */
-.section-heading {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #f8fbff;
-    margin: 2rem 0 1rem;
+/* Download button */
+.stDownloadButton > button {
+    background: #eee7fa !important;
+    color: #725a98 !important;
+    border: 1px solid #d9cbed !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
 }
 
-/* ── Toast-style notice ── */
+.stDownloadButton > button:hover {
+    background: #e4d9f5 !important;
+    border-color: #bda8df !important;
+}
+
+/* Footer */
 .notice {
     font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: #7f93ad;
+    font-size: 0.7rem;
+    color: #a69ab5;
     text-align: center;
     margin-top: 3rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
 }
 </style>
 """, unsafe_allow_html=True)
