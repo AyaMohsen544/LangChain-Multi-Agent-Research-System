@@ -1,6 +1,6 @@
 from langchain.agents import create_agent
 import os
-from langchain_openrouter import ChatOpenRouter
+from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from src.tools.tools import web_search, scrape_url
@@ -10,10 +10,16 @@ load_dotenv()
 
 # Model Initialization
 # llm = ChatOpenAI(model = "gpt-4o-mini",temperature=0)
-llm = ChatOpenRouter(
-    model="openrouter/free",
+# llm = ChatOpenRouter(
+#     # model="openrouter/free",
+#     model="z-ai/glm-5.3:free",
+#     temperature=0,
+#     api_key=os.getenv("OPENROUTER_API_KEY")
+# )
+llm = ChatGroq(
+    model="openai/gpt-oss-120b",
     temperature=0,
-    api_key=os.getenv("OPENROUTER_API_KEY")
+    api_key=os.getenv("GROQ_API_KEY")
 )
 
 # 1st Agent : Search Agent

@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local changelog (kept local, not published to GitHub)
+changelog.md
